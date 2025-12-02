@@ -1,0 +1,15 @@
+# OS junk
+.DS_Store
+
+# Docker-specific ignores (optional)
+docker/redis/redis-data/
+sql-datavolume/
+
+# Laravel app (will live in ./app)
+app/vendor/
+app/node_modules/
+app/storage/
+app/bootstrap/cache/
+app/public/storage/
+app/.env
+app/.phpunit.result.cache

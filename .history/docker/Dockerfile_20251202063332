@@ -1,0 +1,29 @@
+FROM php:8.2-fpm
+
+# System dependencies (minimal, just enough for Laravel + Composer)
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    curl \
+    git \
+    unzip \
+    libxml2-dev \
+    && rm -rf /var/lib/apt/lists/*
+
+# PHP extensions required by Laravel 12
+# - pdo_mysql  : database connection
+# - mbstring   : multibyte string handling (zorunlu)
+# - dom, xml   : DOM/XML işlemleri (Laravel dokümanında şart)
+RUN docker-php-ext-install -j"$(nproc)" \
+    pdo_mysql \
+    mbstring \
+    dom \
+    xml
+
+# (Opsiyonel ama çoğu projede işe yarar, şimdilik yorumda dursun)
+# RUN docker-php-ext-install -j"$(nproc)" bcmath
+
+# Composer (global)
+RUN curl -sS https://getcomposer.org/installer | php -- \
+    --install-dir=/usr/local/bin --filename=composer
+
+# Opsiyonel: host ile UID/GID eşitlemek istersen (izin sorunlarını azaltır)
+# RUN sed -ri 's/^www-data:x:33:33:/www-data:x:1000:50:/' /etc/passwd
